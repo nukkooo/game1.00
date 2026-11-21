@@ -55,6 +55,7 @@
     .portrait.guardian { background:linear-gradient(145deg,#87a58a,#435951); }
     .hero-name { font:600 15px var(--serif); }
     .hero-role { margin-top:2px; color:var(--muted); font-size:10px; }
+    .hero-level { margin-top:2px; color:var(--gold); font-size:9px; font-variant-numeric:tabular-nums; }
     .order-state { margin-left:auto; color:var(--mint); font-size:10px; }
     .stat-line { display:flex; justify-content:space-between; margin:12px 0 5px; font-size:10px; color:#d7ddce; }
     .stat-line span:last-child { color:#f1e9d3; font-variant-numeric:tabular-nums; }
@@ -72,6 +73,7 @@
     .bond-panel { padding:13px 15px 14px; }
     .panel-title { display:flex; align-items:center; justify-content:space-between; color:#dfe2d2; font-size:11px; }
     .panel-title span:last-child { color:var(--gold); font:500 12px Cinzel,serif; }
+    .bond-level { margin-top:6px; color:var(--gold); font-size:10px; font-variant-numeric:tabular-nums; }
     .bond-track { position:relative; height:9px; margin-top:11px; background:rgba(7,18,17,.68); border:1px solid rgba(236,224,180,.17); }
     .bond-fill { width:0%; height:100%; background:linear-gradient(90deg,#74b89a,#e6c777); transition:width .4s; }
     .bond-copy { display:flex; justify-content:space-between; gap:8px; margin-top:8px; color:var(--muted); font-size:9px; }
@@ -140,12 +142,12 @@
         <section class="party-area" aria-label="仲間の行動">
           <div class="party-heading"><span>ふたりの旅人</span><strong id="planningLabel">どちらからでも行動を選択</strong></div>
           <div class="party-grid">
-            <article class="hero-card active" id="card-yuno"><div class="hero-head"><div class="portrait" aria-hidden="true">結</div><div><div class="hero-name">ユノ</div><div class="hero-role">剣士</div></div><div class="order-state" id="order-yuno">行動中</div></div>
+            <article class="hero-card active" id="card-yuno"><div class="hero-head"><div class="portrait" aria-hidden="true">結</div><div><div class="hero-name">ユノ</div><div class="hero-role">剣士</div><div class="hero-level" id="level-yuno">Lv. 1 · EXP 0 / 100</div></div><div class="order-state" id="order-yuno">行動中</div></div>
               <div class="stat-line"><span>HP</span><span id="hp-yuno-text">120 / 120</span></div><div class="meter"><div class="meter-fill hp-fill" id="hp-yuno"></div></div>
               <div class="stat-line"><span>MP</span><span id="mp-yuno-text">32 / 32</span></div><div class="meter"><div class="meter-fill mp-fill" id="mp-yuno"></div></div>
               <div class="action-row" id="actions-yuno"><button class="action-btn" data-actor="yuno" data-action="attack">斬る</button><button class="action-btn" data-actor="yuno" data-action="skill">スキル</button><button class="action-btn" data-actor="yuno" data-action="guard">守る</button><button class="action-btn" data-actor="yuno" data-action="potion">薬草</button></div>
             </article>
-            <article class="hero-card" id="card-gai"><div class="hero-head"><div class="portrait guardian" aria-hidden="true">盾</div><div><div class="hero-name">ガイ</div><div class="hero-role">守人</div></div><div class="order-state" id="order-gai">待機</div></div>
+            <article class="hero-card" id="card-gai"><div class="hero-head"><div class="portrait guardian" aria-hidden="true">盾</div><div><div class="hero-name">ガイ</div><div class="hero-role">守人</div><div class="hero-level" id="level-gai">Lv. 1 · EXP 0 / 100</div></div><div class="order-state" id="order-gai">待機</div></div>
               <div class="stat-line"><span>HP</span><span id="hp-gai-text">145 / 145</span></div><div class="meter"><div class="meter-fill hp-fill" id="hp-gai"></div></div>
               <div class="stat-line"><span>MP</span><span id="mp-gai-text">24 / 24</span></div><div class="meter"><div class="meter-fill mp-fill" id="mp-gai"></div></div>
               <div class="action-row" id="actions-gai"><button class="action-btn" data-actor="gai" data-action="attack">打つ</button><button class="action-btn" data-actor="gai" data-action="skill">スキル</button><button class="action-btn" data-actor="gai" data-action="guard">守る</button><button class="action-btn" data-actor="gai" data-action="potion">薬草</button></div>
@@ -153,7 +155,7 @@
           </div>
         </section>
         <aside class="side-column">
-          <section class="bond-panel" aria-label="絆ゲージ"><div class="panel-title"><span>ふたりの絆</span><span id="bondValue">00 / 100</span></div><div class="bond-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bond-fill" id="bondFill"></div></div><div class="bond-copy"><span id="bondHint">あと100</span><span id="bondState">連携待機</span></div><button class="link-btn" id="linkButton" type="button" disabled>星結び</button></section>
+          <section class="bond-panel" aria-label="絆ゲージ"><div class="panel-title"><span>ふたりの絆ゲージ</span><span id="bondValue">00 / 100</span></div><div class="bond-level" id="bondLevel">絆Lv. 1 · EXP 0 / 100</div><div class="bond-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bond-fill" id="bondFill"></div></div><div class="bond-copy"><span id="bondHint">あと100</span><span id="bondState">連携待機</span></div><button class="link-btn" id="linkButton" type="button" disabled>星結び</button></section>
         </aside>
       </div>
       <footer class="footer"><span>行動を予約して、二人の一手を重ねよう。</span><span>キー操作: 1 斬る · 2 技 · 3 守る · 4 薬草</span></footer>
@@ -164,18 +166,27 @@
   <script>
     (() => {
       const heroes = {
-        yuno: { name:"ユノ", hp:120, maxHp:120, mp:32, maxMp:32, attack:20, defend:false, alive:true },
-        gai: { name:"ガイ", hp:145, maxHp:145, mp:24, maxMp:24, attack:16, defend:false, alive:true }
+        yuno: { name:"ユノ", hp:120, maxHp:120, baseMaxHp:120, mp:32, maxMp:32, baseMaxMp:32, attack:20, level:1, exp:0, defend:false, alive:true },
+        gai: { name:"ガイ", hp:145, maxHp:145, baseMaxHp:145, mp:24, maxMp:24, baseMaxMp:24, attack:16, level:1, exp:0, defend:false, alive:true }
+      };
+      const skills = {
+        yuno: [
+          { id:"moonSlash", name:"月閃", cost:14, description:"星刃で敵を貫く強力な一撃。" },
+          { id:"doubleSlash", name:"二段斬り", cost:6, description:"威力15の斬撃を二回くり出す。" }
+        ],
+        gai: [{ id:"earth", name:"大地", cost:8, description:"敵に攻撃しながら身を守る技。" }]
       };
       const battles = [
-        { place:"風渡りの丘", location:"風渡りの丘 · 夕刻", enemy:"風裂き狼", level:"WILD · Lv. 03", hp:96, attack:13, note:"星灯りの欠片を求めて、二人は峠を越える。", sky:["#f0d4b0","#7f8a82"] },
-        { place:"水鏡の遺跡", location:"水鏡の遺跡 · 薄明", enemy:"水鏡の番人", level:"GUARDIAN · Lv. 06", hp:142, attack:17, note:"遺跡の水面に、古い星図が浮かび上がる。", sky:["#8cb3c9","#334b5a"] },
-        { place:"星喰いの祭壇", location:"星喰いの祭壇 · 夜", enemy:"宵闇の竜", level:"ANCIENT · Lv. 09", hp:206, attack:21, note:"最後の欠片を呑み込む竜が、月の影の奥で目を覚ます。", sky:["#2a2343","#08121d"] }
+        { place:"風渡りの丘", location:"風渡りの丘 · 夕刻", enemy:"風裂き狼", level:"WILD · Lv. 03", hp:96, attack:13, exp:50, note:"星灯りの欠片を求めて、二人は峠を越える。", sky:["#f0d4b0","#7f8a82"] },
+        { place:"水鏡の遺跡", location:"水鏡の遺跡 · 薄明", enemy:"水鏡の番人", level:"GUARDIAN · Lv. 06", hp:142, attack:17, exp:100, note:"遺跡の水面に、古い星図が浮かび上がる。", sky:["#8cb3c9","#334b5a"] },
+        { place:"星喰いの祭壇", location:"星喰いの祭壇 · 夜", enemy:"宵闇の竜", level:"ANCIENT · Lv. 09", hp:206, attack:21, exp:150, note:"最後の欠片を呑み込む竜が、月の影の奥で目を覚ます。", sky:["#2a2343","#08121d"] }
       ];
-      const state={battle:0,enemyHp:battles[0].hp,woundTurns:0,turn:1,bond:0,pending:{},nextHero:"yuno",busy:false,potions:2,ended:false};
+      const state={battle:0,enemyHp:battles[0].hp,woundTurns:0,turn:1,bond:0,bondLevel:1,bondExp:0,pending:{},nextHero:"yuno",busy:false,potions:2,ended:false};
       const $=id=>document.getElementById(id),canvas=$("scene"),ctx=canvas.getContext("2d"),keys=["yuno","gai"];
       const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
       const currentBattle=()=>battles[state.battle];
+      const expToNextLevel=hero=>hero.level*100;
+      const expToNextBondLevel=()=>state.bondLevel*100;
       function fitCanvas(){const rect=canvas.getBoundingClientRect(),ratio=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);}
       function polygon(points,fill,stroke){ctx.beginPath();points.forEach(([x,y],index)=>index?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}}
       function drawHero(x,y,scale,isGai,time){
@@ -210,40 +221,51 @@
       function addLog(message){const list=$("logList"),item=document.createElement("li");item.textContent=message;list.prepend(item);while(list.children.length>4)list.lastElementChild.remove();}
       function updateUI(){
         const battle=currentBattle();$("enemyName").textContent=battle.enemy;$("enemyLevel").textContent=battle.level;$("enemyHealthFill").style.width=`${Math.max(0,state.enemyHp)/battle.hp*100}%`;$("locationLabel").textContent=`${battle.location}`;$("journeyPlace").textContent=battle.place;$("journeyCount").textContent=["第一章","第二章","終章"][state.battle];$("chapterTitle").textContent=battle.place;$("chapterNote").textContent=battle.note;$("turnMark").textContent=`TURN ${String(state.turn).padStart(2,"0")}`;$("woundStatus").textContent=state.woundTurns?`傷口 · 残り${state.woundTurns}ターン`:"";$("woundStatus").classList.toggle("hidden",state.woundTurns===0);
-        for(const key of keys){const hero=heroes[key],card=$("card-"+key);$("hp-"+key).style.width=`${hero.hp/hero.maxHp*100}%`;$("mp-"+key).style.width=`${hero.mp/hero.maxMp*100}%`;$("hp-"+key+"-text").textContent=`${hero.hp} / ${hero.maxHp}`;$("mp-"+key+"-text").textContent=`${hero.mp} / ${hero.maxMp}`;card.classList.toggle("active",!state.busy&&!state.ended&&hero.alive&&!state.pending[key]);card.classList.toggle("done",Boolean(state.pending[key]));card.classList.toggle("down",!hero.alive);
+        for(const key of keys){const hero=heroes[key],card=$("card-"+key);$("level-"+key).textContent=`Lv. ${hero.level} · EXP ${hero.exp} / ${expToNextLevel(hero)}`;$("hp-"+key).style.width=`${hero.hp/hero.maxHp*100}%`;$("mp-"+key).style.width=`${hero.mp/hero.maxMp*100}%`;$("hp-"+key+"-text").textContent=`${hero.hp} / ${hero.maxHp}`;$("mp-"+key+"-text").textContent=`${hero.mp} / ${hero.maxMp}`;card.classList.toggle("active",!state.busy&&!state.ended&&hero.alive&&!state.pending[key]);card.classList.toggle("done",Boolean(state.pending[key]));card.classList.toggle("down",!hero.alive);
           $("order-"+key).textContent=hero.alive ? (state.pending[key] ? "予約" : (state.busy||state.ended ? "待機" : "選択可")) : "倒れる";
-          $("actions-"+key).querySelectorAll("button").forEach(button=>{const action=button.dataset.action;button.disabled=state.busy||state.ended||!hero.alive||Boolean(state.pending[key])||(action==="skill"&&hero.mp<(key==="yuno"?14:8))||(action==="potion"&&(state.potions<=0||hero.hp===hero.maxHp));});
+          $("actions-"+key).querySelectorAll("button").forEach(button=>{const action=button.dataset.action;button.disabled=state.busy||state.ended||!hero.alive||Boolean(state.pending[key])||(action==="skill"&&hero.mp<Math.min(...skills[key].map(skill=>skill.cost)))||(action==="potion"&&(state.potions<=0||hero.hp===hero.maxHp));});
         }
         const availableHeroes=keys.filter(key=>heroes[key].alive&&!state.pending[key]);$("planningLabel").textContent=state.ended?"旅はここで終わった":state.busy?"敵の行動中…":availableHeroes.length===2?"どちらからでも行動を選択":availableHeroes.length===1?`${heroes[availableHeroes[0]].name}の行動を選択`:"行動を解決中…";
-        $("bondFill").style.width=`${state.bond}%`;$("bondValue").textContent=`${String(state.bond).padStart(2,"0")} / 100`;$("bondHint").textContent=state.bond>=100?"絆が満ちた":"あと"+(100-state.bond);$("bondState").textContent=state.bond>=100?"連携可":"連携待機";document.querySelector(".bond-track").setAttribute("aria-valuenow",state.bond);$("linkButton").disabled=state.busy||state.ended||state.bond<100||!heroes.yuno.alive||!heroes.gai.alive;$("linkButton").classList.toggle("ready",state.bond>=100&&!state.busy&&!state.ended);
+        $("bondLevel").textContent=`絆Lv. ${state.bondLevel} · EXP ${state.bondExp} / ${expToNextBondLevel()}`;$("bondFill").style.width=`${state.bond}%`;$("bondValue").textContent=`${String(state.bond).padStart(2,"0")} / 100`;$("bondHint").textContent=state.bond>=100?"絆が満ちた":"あと"+(100-state.bond);$("bondState").textContent=state.bond>=100?"連携可":"連携待機";document.querySelector(".bond-track").setAttribute("aria-valuenow",state.bond);$("linkButton").disabled=state.busy||state.ended||state.bond<100||!heroes.yuno.alive||!heroes.gai.alive;$("linkButton").classList.toggle("ready",state.bond>=100&&!state.busy&&!state.ended);
       }
-      function gainBond(amount){state.bond=clamp(state.bond+amount,0,100);}
+      function gainBond(amount){state.bond=clamp(state.bond+amount,0,100);state.bondExp+=amount;while(state.bondExp>=expToNextBondLevel()){state.bondExp-=expToNextBondLevel();state.bondLevel++;addLog(`二人の絆レベルが${state.bondLevel}に上がった！ 星結びの威力が上昇した。`);}}
+      function gainExperience(hero,amount){
+        hero.exp+=amount;addLog(`${hero.name}が経験値を${amount}獲得した。`);
+        while(hero.exp>=expToNextLevel(hero)){hero.exp-=expToNextLevel(hero);hero.level++;hero.maxHp+=10;hero.maxMp+=2;if(hero.hp>0)hero.hp=Math.min(hero.maxHp,hero.hp+10);hero.mp=Math.min(hero.maxMp,hero.mp+2);addLog(`${hero.name}のレベルが${hero.level}に上がった！ 技威力・最大HP・最大MPが上昇した。`);}
+      }
+      function skillPower(actor,baseDamage){return Math.round(baseDamage*(1+0.05*(heroes[actor].level-1)));}
+      function linkPower(baseDamage){return Math.round(baseDamage*(1+0.1*(state.bondLevel-1)));}
       function damageEnemy(baseDamage){const bonus=state.woundTurns?Math.floor(baseDamage*.2):0;state.enemyHp-=baseDamage+bonus;return bonus;}
       function actionLabel(action,actor){return({attack:actor==="yuno"?"斬る":"打つ",skill:"スキル",guard:"守る",potion:"薬草"})[action];}
       function openSkillMenu(actor){
         if(state.busy||state.ended||!heroes[actor].alive||state.pending[actor])return;
-        const skill=actor==="yuno"?{name:"月閃",cost:14,description:"星刃で敵を貫く強力な一撃。"}:{name:"大地",cost:8,description:"敵に攻撃しながら身を守る技。"};
         $("skillTitle").textContent=`${heroes[actor].name}のスキル`;
         $("skillSubtitle").textContent=`現在のMP: ${heroes[actor].mp} / ${heroes[actor].maxMp}`;
-        const option=document.createElement("button");option.type="button";option.className="skill-option";option.disabled=heroes[actor].mp<skill.cost;
-        option.innerHTML=`<span><span class="skill-name">${skill.name}</span><span class="skill-description">${skill.description}</span></span><span class="skill-cost">MP ${skill.cost}</span>`;
-        option.addEventListener("click",()=>{$("skillOverlay").classList.add("hidden");planAction(actor,"skill");});
-        $("skillList").replaceChildren(option);$("skillOverlay").classList.remove("hidden");
-        if(option.disabled){$("skillSubtitle").textContent="MPが足りません。";$("skillCancel").focus();}else option.focus();
+        const options=skills[actor].map(skill=>{
+          const option=document.createElement("button");option.type="button";option.className="skill-option";option.disabled=heroes[actor].mp<skill.cost;
+          option.innerHTML=`<span><span class="skill-name">${skill.name}</span><span class="skill-description">${skill.description}</span></span><span class="skill-cost">MP ${skill.cost}</span>`;
+          option.addEventListener("click",()=>{$("skillOverlay").classList.add("hidden");planAction(actor,"skill",skill.id);});
+          return option;
+        });
+        $("skillList").replaceChildren(...options);$("skillOverlay").classList.remove("hidden");
+        const firstAvailable=options.find(option=>!option.disabled);
+        if(firstAvailable)firstAvailable.focus();else{$("skillSubtitle").textContent="MPが足りません。";$("skillCancel").focus();}
       }
-      function planAction(actor,action){
+      function planAction(actor,action,skillId){
         if(state.busy||state.ended||!heroes[actor].alive||state.pending[actor])return;const hero=heroes[actor];
-        if(action==="skill"){const cost=actor==="yuno"?14:8;if(hero.mp<cost)return;hero.mp-=cost;}
+        const skill=action==="skill"?skills[actor].find(item=>item.id===skillId):null;
+        if(action==="skill"){if(!skill||hero.mp<skill.cost)return;hero.mp-=skill.cost;}
         if(action==="potion"){if(state.potions<=0||hero.hp===hero.maxHp)return;state.potions--;}
-        state.pending[actor]={action};state.nextHero=actor==="yuno"?"gai":"yuno";if(!heroes[state.nextHero].alive)state.nextHero=actor;
+        state.pending[actor]={action,skillId};state.nextHero=actor==="yuno"?"gai":"yuno";if(!heroes[state.nextHero].alive)state.nextHero=actor;
         setMessage(`${hero.name}の行動を予約した。${state.pending.yuno&&state.pending.gai?"":"もう一人の行動を選ぼう。"}`);addLog(`${hero.name}は「${actionLabel(action,actor)}」を選んだ。`);updateUI();if(keys.every(key=>state.pending[key]||!heroes[key].alive))resolveTurn();
       }
       function resolveTurn(){
         state.busy=true;updateUI();
         for(const key of keys){if(state.enemyHp<=0||!heroes[key].alive)continue;const action=state.pending[key].action,hero=heroes[key];
           if(action==="attack"){const damage=hero.attack+Math.floor(Math.random()*5),mpRecovered=Math.min(3,hero.maxMp-hero.mp),bonus=damageEnemy(damage);hero.mp+=mpRecovered;gainBond(16);addLog(`${hero.name}の${actionLabel(action,key)}！ ${damage+bonus}ダメージ${bonus?`（傷口分${bonus}）`:""}。`);}
-          else if(action==="skill"&&key==="yuno"){const damage=39+Math.floor(Math.random()*8),bonus=damageEnemy(damage);gainBond(21);addLog(`ユノの月閃！ ${damage+bonus}ダメージを与えた。`);}
-          else if(action==="skill"){const damage=12+Math.floor(Math.random()*5),bonus=damageEnemy(damage);hero.defend=true;gainBond(18);addLog(`ガイは大地で${damage+bonus}ダメージを与えた。`);}
+          else if(action==="skill"&&key==="yuno"&&state.pending[key].skillId==="doubleSlash"){const strike=skillPower(key,15),damage=strike+damageEnemy(strike)+strike+damageEnemy(strike);gainBond(21);addLog(`ユノの二段斬り！ 二回攻撃して合計${damage}ダメージを与えた。`);}
+          else if(action==="skill"&&key==="yuno"){const damage=skillPower(key,39+Math.floor(Math.random()*8)),bonus=damageEnemy(damage);gainBond(21);addLog(`ユノの月閃！ ${damage+bonus}ダメージを与えた。`);}
+          else if(action==="skill"){const damage=skillPower(key,12+Math.floor(Math.random()*5)),bonus=damageEnemy(damage);hero.defend=true;gainBond(18);addLog(`ガイは大地で${damage+bonus}ダメージを与えた。`);}
           else if(action==="guard"){const mpRecovered=Math.min(5,hero.maxMp-hero.mp);hero.mp+=mpRecovered;hero.defend=true;gainBond(12);addLog(`${hero.name}は守りを固めた。MPが${mpRecovered}回復した。`);}
           else if(action==="potion"){const heal=Math.min(48,hero.maxHp-hero.hp);hero.hp+=heal;gainBond(10);addLog(`${hero.name}は薬草を使って${heal}回復した。`);}
         }
@@ -258,19 +280,20 @@
       }
       function useLink(){
         if(state.busy||state.ended||state.bond<100||!heroes.yuno.alive||!heroes.gai.alive)return;state.busy=true;state.bond=0;state.pending={};
-        const damage=91+Math.floor(Math.random()*15),bonus=damageEnemy(damage);const healY=Math.min(18,heroes.yuno.maxHp-heroes.yuno.hp),healG=Math.min(18,heroes.gai.maxHp-heroes.gai.hp);heroes.yuno.hp+=healY;heroes.gai.hp+=healG;setMessage("二人の星が重なる。星結びを放った！");addLog(`二人の連携技「星結び」！ ${damage+bonus}ダメージ${bonus?`（傷口分${bonus}）`:""}、二人とも${healY+healG}回復。`);updateUI();if(state.enemyHp<=0){setTimeout(victory,700);return;}setTimeout(enemyTurn,700);
+        const damage=linkPower(91+Math.floor(Math.random()*15)),bonus=damageEnemy(damage);const healY=Math.min(18,heroes.yuno.maxHp-heroes.yuno.hp),healG=Math.min(18,heroes.gai.maxHp-heroes.gai.hp);heroes.yuno.hp+=healY;heroes.gai.hp+=healG;setMessage("二人の星が重なる。星結びを放った！");addLog(`二人の連携技「星結び」！ ${damage+bonus}ダメージ${bonus?`（傷口分${bonus}）`:""}、二人とも${healY+healG}回復。`);updateUI();if(state.enemyHp<=0){setTimeout(victory,700);return;}setTimeout(enemyTurn,700);
       }
       function showDialog(kicker,title,text,button,callback){$("dialogKicker").textContent=kicker;$("dialogTitle").textContent=title;$("dialogText").innerHTML=text;$("dialogButton").textContent=button;$("dialogOverlay").classList.remove("hidden");$("dialogButton").onclick=()=>{$("dialogOverlay").classList.add("hidden");if(typeof callback==="function")callback();};}
       function victory(){
-        state.busy=true;updateUI();if(state.battle===battles.length-1){state.ended=true;setMessage("二人の旅に、星の光が満ちた。");showDialog("JOURNEY COMPLETE","星はふたたび輝く","全ての敵を退け、最後の欠片が星へと戻った。<br>旅は終わりではなく、次の章へ続く。","再挑戦",()=>restart());return;}
-        const defeated=currentBattle().enemy;state.battle++;state.enemyHp=currentBattle().hp;state.woundTurns=0;state.bond=clamp(state.bond+24,0,100);state.potions=2;for(const key of keys){heroes[key].hp=Math.min(heroes[key].maxHp,heroes[key].hp+27);heroes[key].mp=Math.min(heroes[key].maxMp,heroes[key].mp+9);heroes[key].alive=true;heroes[key].defend=false;}state.pending={};state.busy=false;state.turn=1;state.nextHero="yuno";addLog(`${defeated}を退けた。少し休み、次の場所へ進む。`);updateUI();setMessage(`${currentBattle().place}へ進む。HP・MPが回復し、薬草も補充された。`);showDialog("JOURNEY CONTINUES",`${defeated}を退けた`,`${currentBattle().place}へ進む。<br>休息でHP・MPが回復し、薬草も補充された。`,`次の戦いへ`,()=>{setMessage("二人の行動を選んでください。");});
+        state.busy=true;const defeated=currentBattle().enemy;for(const key of keys)gainExperience(heroes[key],currentBattle().exp);
+        if(state.battle===battles.length-1){state.ended=true;setMessage("二人の旅に、星の光が満ちた。");updateUI();showDialog("JOURNEY COMPLETE","星はふたたび輝く","全ての敵を退け、最後の欠片が星へと戻った。<br>旅は終わりではなく、次の章へ続く。","再挑戦",()=>restart());return;}
+        state.battle++;state.enemyHp=currentBattle().hp;state.woundTurns=0;state.bond=clamp(state.bond+24,0,100);state.potions=2;for(const key of keys){heroes[key].hp=Math.min(heroes[key].maxHp,heroes[key].hp+27);heroes[key].mp=Math.min(heroes[key].maxMp,heroes[key].mp+9);heroes[key].alive=true;heroes[key].defend=false;}state.pending={};state.busy=false;state.turn=1;state.nextHero="yuno";addLog(`${defeated}を退けた。少し休み、次の場所へ進む。`);updateUI();setMessage(`${currentBattle().place}へ進む。HP・MPが回復し、薬草も補充された。`);showDialog("JOURNEY CONTINUES",`${defeated}を退けた`,`${currentBattle().place}へ進む。<br>休息でHP・MPが回復し、薬草も補充された。`,`次の戦いへ`,()=>{setMessage("二人の行動を選んでください。");});
       }
       function defeat(){state.ended=true;state.busy=true;setMessage("二人は力尽きてしまった。");updateUI();showDialog("JOURNEY PAUSED","星はまだ消えていない","二人の旅はここで終わったわけではない。<br>再び挑もう。","再挑戦",()=>restart());}
-      function restart(){for(const key of keys){const hero=heroes[key];hero.hp=hero.maxHp;hero.mp=hero.maxMp;hero.alive=true;hero.defend=false;}state.battle=0;state.enemyHp=battles[0].hp;state.woundTurns=0;state.turn=1;state.bond=0;state.pending={};state.nextHero="yuno";state.busy=false;state.ended=false;state.potions=2;setMessage("二人の行動を選んでください。もう一人の行動を決めてください。");addLog("新しい旅が始まった。" );updateUI();}
+      function restart(){for(const key of keys){const hero=heroes[key];hero.level=1;hero.exp=0;hero.maxHp=hero.baseMaxHp;hero.maxMp=hero.baseMaxMp;hero.hp=hero.maxHp;hero.mp=hero.maxMp;hero.alive=true;hero.defend=false;}state.battle=0;state.enemyHp=battles[0].hp;state.woundTurns=0;state.turn=1;state.bond=0;state.bondLevel=1;state.bondExp=0;state.pending={};state.nextHero="yuno";state.busy=false;state.ended=false;state.potions=2;setMessage("二人の行動を選んでください。もう一人の行動を決めてください。");addLog("新しい旅が始まった。" );updateUI();}
       document.querySelectorAll(".action-btn").forEach(button=>button.addEventListener("click",()=>button.dataset.action==="skill"?openSkillMenu(button.dataset.actor):planAction(button.dataset.actor,button.dataset.action)));
       $("skillCancel").addEventListener("click",()=>$("skillOverlay").classList.add("hidden"));
       $("linkButton").addEventListener("click",useLink);
-      document.addEventListener("keydown",event=>{if($("dialogOverlay").classList.contains("hidden")===false||event.altKey||event.ctrlKey||event.metaKey)return;const map={"1":"attack","2":"skill","3":"guard","4":"potion"};const action=map[event.key];if(action&&heroes[state.nextHero]&&heroes[state.nextHero].alive){planAction(state.nextHero,action);}});
+      document.addEventListener("keydown",event=>{if($("dialogOverlay").classList.contains("hidden")===false||event.altKey||event.ctrlKey||event.metaKey)return;const map={"1":"attack","2":"skill","3":"guard","4":"potion"};const action=map[event.key];if(action&&heroes[state.nextHero]&&heroes[state.nextHero].alive){if(action==="skill")openSkillMenu(state.nextHero);else planAction(state.nextHero,action);}});
       window.addEventListener("resize",fitCanvas);fitCanvas();requestAnimationFrame(function renderFrame(time){drawScene(time);requestAnimationFrame(renderFrame);});updateUI();showDialog("A TALE OF TWO","旅路の始まり","ユノとガイが、星の欠片を求めて歩き出す。<br>二人の絆を信じて、敵を倒そう。","開始",()=>setMessage("二人の行動を選んでください。もう一人の行動を決めてください."));
     })();
   </script>
