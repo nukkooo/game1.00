@@ -27,13 +27,27 @@
     .eyebrow { margin:0 0 4px; color:var(--gold); font:500 11px Cinzel,serif; letter-spacing:2.5px; text-transform:uppercase; }
     h1 { margin:0; font:600 32px var(--serif); letter-spacing:1px; }
     .chapter-note { color:var(--muted); font-size:12px; text-align:right; line-height:1.8; }
-    .battlefield { position:relative; overflow:hidden; border:1px solid rgba(235,222,173,.28); background:#253b37; box-shadow:0 22px 65px rgba(0,0,0,.27); }
+    .battlefield { position:relative; overflow:hidden; --hero-status-width:clamp(108px,18vw,160px); --hero-status-gap:4px; border:1px solid rgba(235,222,173,.28); background:#253b37; box-shadow:0 22px 65px rgba(0,0,0,.27); }
     #scene { display:block; width:100%; height:clamp(220px,31vw,355px); }
     .scene-vignette { pointer-events:none; position:absolute; inset:0; background:linear-gradient(90deg,rgba(11,26,26,.18),transparent 42%,rgba(11,25,24,.12)),linear-gradient(0deg,rgba(10,23,21,.3),transparent 58%,rgba(11,25,24,.2)); }
     .scene-label { position:absolute; left:20px; top:17px; display:flex; align-items:center; gap:9px; color:#f2e8ca; text-shadow:0 2px 8px #10211f; font-size:12px; }
     .scene-label::before { content:""; width:6px; height:6px; background:var(--gold); transform:rotate(45deg); }
     .enemy-tag { position:absolute; right:8%; top:21%; text-align:center; text-shadow:0 2px 9px #19231e; }
     .enemy-name { font:600 18px var(--serif); }
+    .hero-status { position:absolute; z-index:2; top:calc(90% - 120px); width:var(--hero-status-width); padding:5px 7px; text-shadow:0 1px 5px rgba(0,0,0,.95); transform:translateX(-50%); transition:opacity .2s; }
+    .hero-status-yuno { left:calc(30% - (var(--hero-status-width) + var(--hero-status-gap)) / 2); top:calc(80% - 120px); }
+    .hero-status-gai { left:calc(30% + (var(--hero-status-width) + var(--hero-status-gap)) / 2); }
+    .hero-status.down { opacity:.55; }
+    .hero-status-head { display:flex; align-items:baseline; justify-content:space-between; gap:4px; }
+    .hero-status-name { color:#f4f0de; font:600 11px var(--serif); white-space:nowrap; }
+    .hero-status-role { margin-left:3px; color:var(--muted); font:400 8px var(--sans); }
+    .hero-status-order { color:var(--mint); font-size:8px; white-space:nowrap; }
+    .hero-status-level { margin-top:1px; color:var(--gold); font-size:8px; font-variant-numeric:tabular-nums; }
+    .hero-status-stat { display:flex; align-items:center; justify-content:space-between; gap:4px; margin-top:3px; color:#e7e9dc; font-size:8px; line-height:1; font-variant-numeric:tabular-nums; }
+    .hero-status-meter { height:3px; margin-top:2px; overflow:hidden; background:rgba(8,19,18,.8); }
+    .hero-status-meter-fill { width:100%; height:100%; transition:width .35s; }
+    .hero-status-hp { background:linear-gradient(90deg,#63ad7f,#a8d49a); }
+    .hero-status-mp { background:linear-gradient(90deg,#6caeb1,#acd9c1); }
     .enemy-level { margin-top:3px; color:#f3d59b; font:500 10px Cinzel,serif; letter-spacing:1.6px; }
     .wound-status { display:inline-block; margin-top:6px; padding:3px 7px; border:1px solid rgba(234,140,115,.65); color:#ffd2b8; background:rgba(76,32,28,.72); font-size:10px; }
     .enemy-health { width:124px; height:5px; margin:9px auto 0; background:rgba(12,21,19,.67); }
@@ -41,50 +55,59 @@
     .battle-ribbon { display:flex; align-items:center; gap:12px; min-height:47px; padding:10px 19px; background:rgba(13,32,29,.93); border-top:1px solid rgba(255,255,255,.08); }
     .turn-mark { color:var(--gold); font:600 10px Cinzel,serif; letter-spacing:1.3px; white-space:nowrap; }
     .battle-message { color:#e8ead9; font-size:12px; line-height:1.6; }
-    .battle-layout { display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:18px; margin-top:18px; align-items:start; }
+    .exploration { display:grid; grid-template-columns:minmax(280px,.9fr) minmax(220px,.55fr); gap:14px; min-height:355px; margin-bottom:18px; border:1px solid rgba(235,222,173,.28); background:linear-gradient(145deg,rgba(45,75,65,.96),rgba(18,38,35,.98)); box-shadow:0 22px 65px rgba(0,0,0,.27); }
+    .map-panel { position:relative; display:grid; place-items:center; min-height:355px; overflow:hidden; background:radial-gradient(circle at 50% 43%,rgba(230,199,119,.13),transparent 28%),linear-gradient(145deg,#27483f,#18312f); }
+    .map-grid { display:grid; grid-template-columns:repeat(5,58px); grid-template-rows:repeat(5,58px); gap:7px; transform:rotateX(8deg); }
+    .map-tile { position:relative; display:grid; place-items:center; border:1px solid rgba(220,229,197,.16); border-radius:4px; color:rgba(238,235,212,.72); background:rgba(13,38,34,.64); font-size:18px; }
+    .map-tile.visited { border-color:rgba(131,197,160,.42); background:rgba(87,124,98,.28); }
+    .map-tile.player { color:#20372e; border-color:#f1d58e; background:#e8c77c; box-shadow:0 0 20px rgba(232,199,124,.42); }
+    .map-tile.event { color:#d8eddb; border-color:rgba(131,197,160,.55); }
+    .map-tile.destination { color:#ffe8a8; border-style:dashed; border-color:#e8c77c; }
+    .explore-side { display:flex; flex-direction:column; justify-content:space-between; padding:24px 22px 20px; border-left:1px solid rgba(232,199,124,.16); }
+    .explore-kicker { color:var(--gold); font:500 10px Cinzel,serif; letter-spacing:2px; }
+    .explore-side h2 { margin:9px 0 7px; font:600 24px var(--serif); }
+    .explore-text { min-height:86px; margin:0; color:#d0d8ca; font-size:12px; line-height:1.9; }
+    .explore-controls { display:grid; grid-template-columns:repeat(3,48px); grid-template-rows:repeat(2,42px); justify-content:center; gap:5px; margin:18px 0 12px; }
+    .explore-control { border:1px solid rgba(230,231,204,.22); color:#edf0df; background:rgba(8,23,21,.42); cursor:pointer; font-size:16px; }
+    .explore-control:hover,.explore-control:focus-visible { border-color:var(--gold); color:#fff3d1; outline:none; }
+    .explore-control.up { grid-column:2; }.explore-control.left { grid-column:1; grid-row:2; }.explore-control.down { grid-column:2; grid-row:2; }.explore-control.right { grid-column:3; grid-row:2; }
+    .explore-actions { display:flex; gap:8px; }.explore-actions button { flex:1; min-height:40px; border:1px solid rgba(232,199,124,.38); color:#f1e7c8; background:rgba(137,112,67,.18); cursor:pointer; }
+    .explore-actions button:hover,.explore-actions button:focus-visible { border-color:var(--gold); outline:none; }
+    .battle-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin-top:18px; align-items:start; }
     .party-area { min-width:0; }
     .party-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 9px; color:var(--muted); font-size:10px; letter-spacing:1.6px; }
     .party-heading strong { color:var(--gold); font-weight:500; }
     .party-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    .hero-card { position:relative; padding:14px 15px 13px; background:linear-gradient(135deg,rgba(40,67,58,.96),rgba(23,45,40,.97)); border:1px solid var(--line); transition:border-color .2s,background .2s,box-shadow .2s,opacity .2s; }
+    .hero-card { position:relative; padding:9px; background:linear-gradient(135deg,rgba(40,67,58,.96),rgba(23,45,40,.97)); border:1px solid var(--line); transition:border-color .2s,background .2s,box-shadow .2s,opacity .2s; }
     .hero-card.active { border-color:rgba(232,199,124,.82); box-shadow:inset 0 0 0 1px rgba(232,199,124,.12); }
     .hero-card.done { border-color:rgba(131,197,160,.53); }
     .hero-card.down { opacity:.55; }
-    .hero-head { display:flex; align-items:center; gap:10px; }
-    .portrait { flex:none; width:37px; height:37px; display:grid; place-items:center; overflow:hidden; border-radius:50%; color:#fff0cb; font:600 16px var(--serif); background:linear-gradient(145deg,#d0b179,#7a5b46); }
-    .portrait.guardian { background:linear-gradient(145deg,#87a58a,#435951); }
-    .hero-name { font:600 15px var(--serif); }
-    .hero-role { margin-top:2px; color:var(--muted); font-size:10px; }
-    .hero-level { margin-top:2px; color:var(--gold); font-size:9px; font-variant-numeric:tabular-nums; }
-    .order-state { margin-left:auto; color:var(--mint); font-size:10px; }
-    .stat-line { display:flex; justify-content:space-between; margin:12px 0 5px; font-size:10px; color:#d7ddce; }
-    .stat-line span:last-child { color:#f1e9d3; font-variant-numeric:tabular-nums; }
-    .meter { height:5px; overflow:hidden; background:rgba(8,19,18,.6); }
-    .meter-fill { width:100%; height:100%; transition:width .35s; }
-    .hp-fill { background:linear-gradient(90deg,#63ad7f,#a8d49a); }
-    .mp-fill { background:linear-gradient(90deg,#6caeb1,#acd9c1); }
-    .action-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:14px; }
+    .action-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
     .action-btn { min-height:36px; padding:5px 4px; border:1px solid rgba(230,231,204,.2); color:#e8e9dc; background:rgba(8,23,21,.28); font-size:10px; cursor:pointer; transition:background .16s,border-color .16s,color .16s; }
     .action-btn:hover:not(:disabled),.action-btn:focus-visible { color:#fff3d1; border-color:var(--gold); background:rgba(182,148,81,.17); outline:none; }
     .action-btn:disabled { cursor:not-allowed; color:#758179; opacity:.65; }
     .command-detail { min-height:14px; margin-top:7px; color:var(--muted); font-size:9px; }
-    .side-column { display:grid; gap:11px; }
-    .bond-panel { border:1px solid var(--line); background:rgba(20,41,37,.76); }
-    .bond-panel { padding:13px 15px 14px; }
+    .side-column { display:grid; }
+    .bond-panel { display:grid; grid-template-columns:minmax(150px,.8fr) minmax(140px,1fr) minmax(100px,.45fr); grid-template-areas:"title gauge action" "level progress action"; align-items:center; gap:4px 14px; padding:8px 12px; border:1px solid var(--line); background:rgba(20,41,37,.76); }
+    .bond-panel .panel-title { grid-area:title; }
+    .bond-panel .bond-level { grid-area:level; }
+    .bond-panel .bond-track { grid-area:gauge; }
+    .bond-panel .bond-copy { grid-area:progress; }
+    .bond-panel .link-btn { grid-area:action; }
     .panel-title { display:flex; align-items:center; justify-content:space-between; color:#dfe2d2; font-size:11px; }
     .panel-title span:last-child { color:var(--gold); font:500 12px Cinzel,serif; }
-    .bond-level { margin-top:6px; color:var(--gold); font-size:10px; font-variant-numeric:tabular-nums; }
-    .bond-track { position:relative; height:9px; margin-top:11px; background:rgba(7,18,17,.68); border:1px solid rgba(236,224,180,.17); }
+    .bond-level { color:var(--gold); font-size:10px; font-variant-numeric:tabular-nums; }
+    .bond-track { position:relative; height:9px; margin:0; background:rgba(7,18,17,.68); border:1px solid rgba(236,224,180,.17); }
     .bond-fill { width:0%; height:100%; background:linear-gradient(90deg,#74b89a,#e6c777); transition:width .4s; }
-    .bond-copy { display:flex; justify-content:space-between; gap:8px; margin-top:8px; color:var(--muted); font-size:9px; }
-    .link-btn { width:100%; min-height:39px; margin-top:12px; border:1px solid rgba(232,199,124,.56); color:#f7e8bd; background:linear-gradient(90deg,rgba(144,112,59,.26),rgba(68,100,77,.28)); font:600 12px var(--serif); cursor:pointer; }
+    .bond-copy { display:flex; justify-content:space-between; gap:8px; margin:0; color:var(--muted); font-size:9px; }
+    .link-btn { width:100%; min-height:36px; margin:0; border:1px solid rgba(232,199,124,.56); color:#f7e8bd; background:linear-gradient(90deg,rgba(144,112,59,.26),rgba(68,100,77,.28)); font:600 12px var(--serif); cursor:pointer; }
     .link-btn.ready { color:#162a22; background:linear-gradient(100deg,#e8c77c,#a7d19c); box-shadow:0 0 22px rgba(218,193,119,.2); }
     .link-btn:hover:not(:disabled),.link-btn:focus-visible { filter:brightness(1.12); outline:1px solid var(--gold); outline-offset:2px; }
     .link-btn:disabled { cursor:not-allowed; opacity:.55; }
     .log-panel { position:absolute; z-index:1; top:43px; left:14px; width:min(440px,calc(100% - 28px)); max-height:132px; overflow:auto; padding:8px 0; border:0; background:transparent; box-shadow:none; }
-    .log-title { margin:0 0 7px; color:var(--gold); font:500 9px Cinzel,serif; letter-spacing:1.7px; text-shadow:0 1px 5px rgba(0,0,0,.95); }
+    .log-title { margin:0 0 7px; color:var(--gold); font:500 8.55px Cinzel,serif; letter-spacing:1.7px; text-shadow:0 1px 5px rgba(0,0,0,.95); }
     .log-list { display:grid; gap:5px; max-height:82px; overflow:auto; margin:0; padding:0; list-style:none; }
-    .log-list li { color:#c6d0c3; font-size:10px; line-height:1.5; text-shadow:0 1px 5px rgba(0,0,0,.95); }
+    .log-list li { color:#c6d0c3; font-size:9.5px; line-height:1.5; text-shadow:0 1px 5px rgba(0,0,0,.95); }
     .log-list li:first-child { color:#f2ead7; }
     .footer { display:flex; justify-content:space-between; gap:12px; margin-top:14px; color:rgba(221,226,207,.55); font-size:9px; }
     .overlay { position:fixed; z-index:5; inset:0; display:grid; place-items:center; padding:20px; background:rgba(7,17,16,.72); backdrop-filter:blur(5px); animation:fade-in .28s ease both; }
@@ -111,14 +134,19 @@
     @keyframes fade-in { from { opacity:0; } to { opacity:1; } }
     @media(max-width:760px) {
       .shell { padding:15px 16px 22px; }.journey { font-size:10px; }.heading-row { align-items:start; }.chapter-note { font-size:10px; }
-      .battle-layout { grid-template-columns:1fr; }.side-column { grid-template-columns:1fr 1fr; align-items:start; }
+      .battle-layout { grid-template-columns:1fr; }.side-column { grid-template-columns:1fr; align-items:start; }.exploration { grid-template-columns:1fr; }.explore-side { border-left:0; border-top:1px solid rgba(232,199,124,.16); }
       .battlefield #scene { height:clamp(205px,49vw,300px); }.enemy-tag { right:6%; top:17%; }.footer { font-size:8px; }
     }
     @media(max-width:480px) {
       .shell { padding:12px 12px 19px; }.brand-name { font-size:14px; }.brand-sub { letter-spacing:1px; font-size:8px; }.brand-mark { width:30px; height:30px; } h1 { font-size:26px; }
       .journey { gap:6px; }.heading-row { display:block; }.chapter-note { margin-top:5px; text-align:left; }
       .side-column { grid-template-columns:1fr; }.hero-card { padding:12px; }.battle-ribbon { align-items:flex-start; }.turn-mark { padding-top:2px; }
-      .action-row { grid-template-columns:repeat(2,minmax(0,1fr)); }.action-btn { min-height:39px; font-size:11px; }.scene-label { left:12px; top:12px; font-size:10px; }.enemy-tag { right:4%; top:19%; }.enemy-name { font-size:14px; }.enemy-health { width:94px; }
+      .action-row { grid-template-columns:repeat(2,minmax(0,1fr)); }.action-btn { min-height:39px; font-size:11px; }.scene-label { left:12px; top:12px; font-size:10px; }.enemy-tag { right:4%; top:19%; }.enemy-name { font-size:14px; }.enemy-health { width:94px; }.map-grid { grid-template-columns:repeat(5,48px); grid-template-rows:repeat(5,48px); gap:5px; }.map-panel { min-height:285px; }.exploration { min-height:0; }
+    }
+    @media(max-width:560px) {
+      .log-panel { position:relative; top:auto; left:auto; width:auto; max-height:88px; margin:0 12px; padding:6px 0; }
+      .log-list { max-height:62px; }
+      .bond-panel { grid-template-columns:minmax(0,1fr) 92px; grid-template-areas:"title action" "level action" "gauge gauge" "progress progress"; gap:4px 8px; }
     }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
   </style>
@@ -131,25 +159,48 @@
     </header>
     <main>
       <div class="heading-row"><div><p class="eyebrow">A DUO ADVENTURE</p><h1 id="chapterTitle">風渡りの丘</h1></div><div class="chapter-note" id="chapterNote">星灯りの欠片を求めて、二人は峠を越える。</div></div>
-      <section class="battlefield" aria-label="戦闘風景">
+      <section class="exploration hidden" id="exploration" aria-label="フィールド探索">
+        <div class="map-panel"><div class="map-grid" id="mapGrid"></div></div>
+        <div class="explore-side">
+          <div><div class="explore-kicker">FIELD EXPLORATION</div><h2 id="exploreTitle">風渡りの丘</h2><p class="explore-text" id="exploreText">村への道を探しながら、星灯りの気配を辿ろう。</p></div>
+          <div>
+            <div class="explore-controls" aria-label="移動操作">
+              <button class="explore-control up" type="button" data-move="up" aria-label="上へ移動">▲</button>
+              <button class="explore-control left" type="button" data-move="left" aria-label="左へ移動">◀</button>
+              <button class="explore-control down" type="button" data-move="down" aria-label="下へ移動">▼</button>
+              <button class="explore-control right" type="button" data-move="right" aria-label="右へ移動">▶</button>
+            </div>
+            <div class="explore-actions"><button id="restButton" type="button">休む</button><button id="destinationButton" type="button">目的地へ</button></div>
+          </div>
+        </div>
+      </section>
+      <section class="battlefield hidden" id="battlefield" aria-label="戦闘風景">
         <canvas id="scene" aria-label="二人の冒険者と魔物が対峙する風景"></canvas><div class="scene-vignette"></div>
         <div class="scene-label" id="locationLabel">風渡りの丘 · 夕刻</div>
         <div class="enemy-tag"><div class="enemy-name" id="enemyName">風裂き狼</div><div class="enemy-level" id="enemyLevel">WILD · Lv. 03</div><div class="wound-status hidden" id="woundStatus">傷口 · 残り1ターン</div><div class="enemy-health"><div class="enemy-health-fill" id="enemyHealthFill"></div></div></div>
+        <div class="hero-status hero-status-yuno" id="status-yuno">
+          <div class="hero-status-head"><div class="hero-status-name">ユノ<span class="hero-status-role">剣士</span></div><div class="hero-status-order" id="order-yuno">行動中</div></div>
+          <div class="hero-status-level" id="level-yuno">Lv. 1 · EXP 0 / 100</div>
+          <div class="hero-status-stat"><span>HP</span><span id="hp-yuno-text">120 / 120</span></div><div class="hero-status-meter"><div class="hero-status-meter-fill hero-status-hp" id="hp-yuno"></div></div>
+          <div class="hero-status-stat"><span>MP</span><span id="mp-yuno-text">32 / 32</span></div><div class="hero-status-meter"><div class="hero-status-meter-fill hero-status-mp" id="mp-yuno"></div></div>
+        </div>
+        <div class="hero-status hero-status-gai" id="status-gai">
+          <div class="hero-status-head"><div class="hero-status-name">ガイ<span class="hero-status-role">守人</span></div><div class="hero-status-order" id="order-gai">待機</div></div>
+          <div class="hero-status-level" id="level-gai">Lv. 1 · EXP 0 / 100</div>
+          <div class="hero-status-stat"><span>HP</span><span id="hp-gai-text">145 / 145</span></div><div class="hero-status-meter"><div class="hero-status-meter-fill hero-status-hp" id="hp-gai"></div></div>
+          <div class="hero-status-stat"><span>MP</span><span id="mp-gai-text">24 / 24</span></div><div class="hero-status-meter"><div class="hero-status-meter-fill hero-status-mp" id="mp-gai"></div></div>
+        </div>
         <section class="log-panel" aria-label="戦闘記録"><h2 class="log-title">BATTLE LOG</h2><ul class="log-list" id="logList" aria-live="polite"><li>風が魔物の唸りを運んでくる。</li><li>旅路はまだ始まったばかりだ。</li><li>二人の連携が、世界を救う鍵になる。</li></ul></section>
       </section>
-      <div class="battle-ribbon" aria-live="polite"><span class="turn-mark" id="turnMark">TURN 01</span><span class="battle-message" id="battleMessage">二人の行動を選んでください。もう一人の行動を決めてください。</span></div>
-      <div class="battle-layout">
+      <div class="battle-ribbon" id="battleRibbon" aria-live="polite"><span class="turn-mark" id="turnMark">TURN 01</span><span class="battle-message" id="battleMessage">二人の行動を選んでください。もう一人の行動を決めてください。</span></div>
+      <div class="battle-layout" id="battleLayout">
         <section class="party-area" aria-label="仲間の行動">
           <div class="party-heading"><span>ふたりの旅人</span><strong id="planningLabel">どちらからでも行動を選択</strong></div>
           <div class="party-grid">
-            <article class="hero-card active" id="card-yuno"><div class="hero-head"><div class="portrait" aria-hidden="true">結</div><div><div class="hero-name">ユノ</div><div class="hero-role">剣士</div><div class="hero-level" id="level-yuno">Lv. 1 · EXP 0 / 100</div></div><div class="order-state" id="order-yuno">行動中</div></div>
-              <div class="stat-line"><span>HP</span><span id="hp-yuno-text">120 / 120</span></div><div class="meter"><div class="meter-fill hp-fill" id="hp-yuno"></div></div>
-              <div class="stat-line"><span>MP</span><span id="mp-yuno-text">32 / 32</span></div><div class="meter"><div class="meter-fill mp-fill" id="mp-yuno"></div></div>
+            <article class="hero-card active" id="card-yuno" aria-label="ユノのコマンド">
               <div class="action-row" id="actions-yuno"><button class="action-btn" data-actor="yuno" data-action="attack">斬る</button><button class="action-btn" data-actor="yuno" data-action="skill">スキル</button><button class="action-btn" data-actor="yuno" data-action="guard">守る</button><button class="action-btn" data-actor="yuno" data-action="potion">薬草</button></div>
             </article>
-            <article class="hero-card" id="card-gai"><div class="hero-head"><div class="portrait guardian" aria-hidden="true">盾</div><div><div class="hero-name">ガイ</div><div class="hero-role">守人</div><div class="hero-level" id="level-gai">Lv. 1 · EXP 0 / 100</div></div><div class="order-state" id="order-gai">待機</div></div>
-              <div class="stat-line"><span>HP</span><span id="hp-gai-text">145 / 145</span></div><div class="meter"><div class="meter-fill hp-fill" id="hp-gai"></div></div>
-              <div class="stat-line"><span>MP</span><span id="mp-gai-text">24 / 24</span></div><div class="meter"><div class="meter-fill mp-fill" id="mp-gai"></div></div>
+            <article class="hero-card" id="card-gai" aria-label="ガイのコマンド">
               <div class="action-row" id="actions-gai"><button class="action-btn" data-actor="gai" data-action="attack">打つ</button><button class="action-btn" data-actor="gai" data-action="skill">スキル</button><button class="action-btn" data-actor="gai" data-action="guard">守る</button><button class="action-btn" data-actor="gai" data-action="potion">薬草</button></div>
             </article>
           </div>
@@ -158,7 +209,7 @@
           <section class="bond-panel" aria-label="絆ゲージ"><div class="panel-title"><span>ふたりの絆ゲージ</span><span id="bondValue">00 / 100</span></div><div class="bond-level" id="bondLevel">絆Lv. 1 · EXP 0 / 100</div><div class="bond-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bond-fill" id="bondFill"></div></div><div class="bond-copy"><span id="bondHint">あと100</span><span id="bondState">連携待機</span></div><button class="link-btn" id="linkButton" type="button" disabled>星結び</button></section>
         </aside>
       </div>
-      <footer class="footer"><span>行動を予約して、二人の一手を重ねよう。</span><span>キー操作: 1 斬る · 2 技 · 3 守る · 4 薬草</span></footer>
+      <footer class="footer" id="battleFooter"><span>行動を予約して、二人の一手を重ねよう。</span><span>キー操作: 1 斬る · 2 技 · 3 守る · 4 薬草</span></footer>
     </main>
   </div>
   <div class="overlay hidden" id="skillOverlay" role="dialog" aria-modal="true" aria-labelledby="skillTitle"><div class="skill-dialog"><div class="dialog-kicker">SKILL</div><h2 id="skillTitle">ユノのスキル</h2><p class="skill-subtitle" id="skillSubtitle">現在のMP: 32 / 32</p><div class="skill-list" id="skillList"></div><button class="skill-cancel" id="skillCancel" type="button">閉じる</button></div></div>
@@ -181,12 +232,48 @@
         { place:"水鏡の遺跡", location:"水鏡の遺跡 · 薄明", enemy:"水鏡の番人", level:"GUARDIAN · Lv. 06", hp:142, attack:17, exp:100, note:"遺跡の水面に、古い星図が浮かび上がる。", sky:["#8cb3c9","#334b5a"] },
         { place:"星喰いの祭壇", location:"星喰いの祭壇 · 夜", enemy:"宵闇の竜", level:"ANCIENT · Lv. 09", hp:206, attack:21, exp:150, note:"最後の欠片を呑み込む竜が、月の影の奥で目を覚ます。", sky:["#2a2343","#08121d"] }
       ];
-      const state={battle:0,enemyHp:battles[0].hp,woundTurns:0,turn:1,bond:0,bondLevel:1,bondExp:0,pending:{},nextHero:"yuno",busy:false,potions:2,ended:false};
+      const state={battle:0,enemyHp:battles[0].hp,woundTurns:0,turn:1,bond:0,bondLevel:1,bondExp:0,pending:{},nextHero:"yuno",busy:false,potions:2,ended:false,mode:"explore",explore:{x:0,y:4,visited:new Set(["0,4"]),steps:0},exploreEvents:{}};
       const $=id=>document.getElementById(id),canvas=$("scene"),ctx=canvas.getContext("2d"),keys=["yuno","gai"];
       const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
       const currentBattle=()=>battles[state.battle];
       const expToNextLevel=hero=>hero.level*100;
       const expToNextBondLevel=()=>state.bondLevel*100;
+      const exploreData=[
+        {title:"風渡りの丘",start:[0,4],destination:[4,0],events:{"1,3":"村人の老人が風裂き狼に追われた家畜を見つけた。","3,2":"ひどく揺れる風標から、村への手がかりが見つかった。","2,1":"薬草を手に入れた。薬草袋がひとつ増える。"}},
+        {title:"水鏡の遺跡",start:[0,4],destination:[4,0],events:{"1,3":"古い石碑に逆さの星図が刻まれている。","3,2":"水面に映る約束を読み解くと、道が開いた。","2,1":"遺跡守りの印章を見つけた。気を引き締めよう。"}},
+        {title:"星喰いの祭壇",start:[0,4],destination:[4,0],events:{"1,3":"祭壇の灯がユノとガイの影を映し分ける。","3,2":"宵闇の竜が星を飲み込む理由を示す、古い祈り。","2,1":"星の欠片が道を照らし、最後の階段を示した。"}}
+      ];
+      function setBattleMode(){state.mode="battle";$("exploration").classList.add("hidden");$("battlefield").classList.remove("hidden");$("battleRibbon").classList.remove("hidden");$("battleLayout").classList.remove("hidden");$("battleFooter").classList.remove("hidden");fitCanvas();updateUI();}
+      function enterExploration(){
+        state.mode="explore";state.exploreEvents={};const data=exploreData[state.battle],[x,y]=data.start;state.explore={x,y,visited:new Set([`${x},${y}`]),steps:0};
+        $("exploration").classList.remove("hidden");$("battlefield").classList.add("hidden");$("battleRibbon").classList.add("hidden");$("battleLayout").classList.add("hidden");$("battleFooter").classList.add("hidden");
+        $("exploreTitle").textContent=data.title;$("exploreText").textContent=data.destination.join(",")?"道を調べながら目的地へ進もう。":"目的地へ進もう。";setMessage("探索中です。フィールドを移動してください。");renderMap();
+      }
+      function renderMap(){
+        const data=exploreData[state.battle],grid=$("mapGrid");grid.replaceChildren();
+        for(let y=0;y<5;y++)for(let x=0;x<5;x++){
+          const tile=document.createElement("div"),key=`${x},${y}`;tile.className="map-tile";
+          if(state.explore.visited.has(key))tile.classList.add("visited");
+          if(state.explore.x===x&&state.explore.y===y){tile.classList.add("player");tile.textContent="星";}
+          else if(data.events[key]){tile.classList.add("event");tile.textContent="◇";}
+          else if(data.destination[0]===x&&data.destination[1]===y){tile.classList.add("destination");tile.textContent="門";}
+          grid.appendChild(tile);
+        }
+      }
+      function moveExplore(direction){
+        if(state.mode!=="explore")return;const delta={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[direction];if(!delta)return;
+        const nextX=clamp(state.explore.x+delta[0],0,4),nextY=clamp(state.explore.y+delta[1],0,4);if(nextX===state.explore.x&&nextY===state.explore.y)return;
+        state.explore.x=nextX;state.explore.y=nextY;state.explore.steps++;const key=`${nextX},${nextY}`;state.explore.visited.add(key);
+        const data=exploreData[state.battle];
+        if(data.events[key]&&!state.exploreEvents[key]){state.exploreEvents[key]=true;$("exploreText").textContent=data.events[key];addLog(data.events[key]);
+          if(key==="2,1")for(const key of ["yuno","gai"]){heroes[key].mp=Math.min(heroes[key].maxMp,heroes[key].mp+4);} if(key==="2,1")state.potions++;
+        } else if(data.destination[0]===nextX&&data.destination[1]===nextY){$("exploreText").textContent="目的地を見つけた。扉を越える準備はできている。";}
+        else $("exploreText").textContent=state.explore.steps%3===0?"遠くで魔物の気配がする。すぐに進もう。":"草木の間を進み、星灯りの気配を探す。";
+        if(state.explore.steps>0&&state.explore.steps%5===0&&Math.random()<.45){showDialog("RANDOM ENCOUNTER","物陰から魔物が現れた","探索中に敵に襲われた。二人の戦いが始まる！","戦う",()=>{prepareBattle();setBattleMode();});}
+        renderMap();
+      }
+      function prepareBattle(){state.enemyHp=currentBattle().hp;state.woundTurns=0;state.pending={};state.busy=false;state.turn=1;state.nextHero="yuno";state.ended=false;for(const key of keys){heroes[key].alive=true;heroes[key].defend=false;heroes[key].hp=Math.max(1,heroes[key].hp);}
+        setMessage("二人の行動を選んでください。もう一人の行動を決めてください。");updateUI();}
       function fitCanvas(){const rect=canvas.getBoundingClientRect(),ratio=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);}
       function polygon(points,fill,stroke){ctx.beginPath();points.forEach(([x,y],index)=>index?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}}
       function drawHero(x,y,scale,isGai,time){
@@ -215,13 +302,13 @@
         polygon([[0,height*.68],[width*.19,height*.48],[width*.36,height*.69],[width*.53,height*.46],[width*.72,height*.7],[width*.89,height*.5],[width,height*.66],[width,height],[0,height]],"#2d514b","rgba(255,255,255,.04)");
         const ground=ctx.createLinearGradient(0,height*.62,0,height);ground.addColorStop(0,"#405842");ground.addColorStop(1,"#23382d");ctx.fillStyle=ground;ctx.fillRect(0,height*.64,width,height*.36);
         for(let i=0;i<18;i++){const gx=(i*79+23)%width,gy=height*.68+(i*31)%(height*.29);ctx.strokeStyle=i%2?"rgba(175,184,124,.26)":"rgba(125,163,115,.3)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx+35,gy+18);ctx.stroke();}
-        const base=height*.82;drawHero(width*.23,base,Math.min(1.05,height/330),false,time);drawHero(width*.33,base+3,Math.min(1.02,height/340),true,time);drawEnemy(width*.72,base+1,Math.min(1.05,height/340),time);
+        const base=height*.94,heroGap=4,heroStatusWidth=Math.max(108,Math.min(160,window.innerWidth*.18)),heroSpacing=(heroStatusWidth+heroGap)/2;drawHero(width*.3-heroSpacing,base-height*.1,Math.min(1.2,height/287),false,time);drawHero(width*.3+heroSpacing,base+3,Math.min(1.17,height/296),true,time);drawEnemy(width*.76,base+1,Math.min(1.05,height/340),time);
       }
       function setMessage(message){$("battleMessage").textContent=message;}
       function addLog(message){const list=$("logList"),item=document.createElement("li");item.textContent=message;list.prepend(item);while(list.children.length>4)list.lastElementChild.remove();}
       function updateUI(){
         const battle=currentBattle();$("enemyName").textContent=battle.enemy;$("enemyLevel").textContent=battle.level;$("enemyHealthFill").style.width=`${Math.max(0,state.enemyHp)/battle.hp*100}%`;$("locationLabel").textContent=`${battle.location}`;$("journeyPlace").textContent=battle.place;$("journeyCount").textContent=["第一章","第二章","終章"][state.battle];$("chapterTitle").textContent=battle.place;$("chapterNote").textContent=battle.note;$("turnMark").textContent=`TURN ${String(state.turn).padStart(2,"0")}`;$("woundStatus").textContent=state.woundTurns?`傷口 · 残り${state.woundTurns}ターン`:"";$("woundStatus").classList.toggle("hidden",state.woundTurns===0);
-        for(const key of keys){const hero=heroes[key],card=$("card-"+key);$("level-"+key).textContent=`Lv. ${hero.level} · EXP ${hero.exp} / ${expToNextLevel(hero)}`;$("hp-"+key).style.width=`${hero.hp/hero.maxHp*100}%`;$("mp-"+key).style.width=`${hero.mp/hero.maxMp*100}%`;$("hp-"+key+"-text").textContent=`${hero.hp} / ${hero.maxHp}`;$("mp-"+key+"-text").textContent=`${hero.mp} / ${hero.maxMp}`;card.classList.toggle("active",!state.busy&&!state.ended&&hero.alive&&!state.pending[key]);card.classList.toggle("done",Boolean(state.pending[key]));card.classList.toggle("down",!hero.alive);
+        for(const key of keys){const hero=heroes[key],card=$("card-"+key),status=$("status-"+key);$("level-"+key).textContent=`Lv. ${hero.level} · EXP ${hero.exp} / ${expToNextLevel(hero)}`;$("hp-"+key).style.width=`${hero.hp/hero.maxHp*100}%`;$("mp-"+key).style.width=`${hero.mp/hero.maxMp*100}%`;$("hp-"+key+"-text").textContent=`${hero.hp} / ${hero.maxHp}`;$("mp-"+key+"-text").textContent=`${hero.mp} / ${hero.maxMp}`;card.classList.toggle("active",!state.busy&&!state.ended&&hero.alive&&!state.pending[key]);card.classList.toggle("done",Boolean(state.pending[key]));card.classList.toggle("down",!hero.alive);status.classList.toggle("active",!state.busy&&!state.ended&&hero.alive&&!state.pending[key]);status.classList.toggle("done",Boolean(state.pending[key]));status.classList.toggle("down",!hero.alive);
           $("order-"+key).textContent=hero.alive ? (state.pending[key] ? "予約" : (state.busy||state.ended ? "待機" : "選択可")) : "倒れる";
           $("actions-"+key).querySelectorAll("button").forEach(button=>{const action=button.dataset.action;button.disabled=state.busy||state.ended||!hero.alive||Boolean(state.pending[key])||(action==="skill"&&hero.mp<Math.min(...skills[key].map(skill=>skill.cost)))||(action==="potion"&&(state.potions<=0||hero.hp===hero.maxHp));});
         }
@@ -286,15 +373,18 @@
       function victory(){
         state.busy=true;const defeated=currentBattle().enemy;for(const key of keys)gainExperience(heroes[key],currentBattle().exp);
         if(state.battle===battles.length-1){state.ended=true;setMessage("二人の旅に、星の光が満ちた。");updateUI();showDialog("JOURNEY COMPLETE","星はふたたび輝く","全ての敵を退け、最後の欠片が星へと戻った。<br>旅は終わりではなく、次の章へ続く。","再挑戦",()=>restart());return;}
-        state.battle++;state.enemyHp=currentBattle().hp;state.woundTurns=0;state.bond=clamp(state.bond+24,0,100);state.potions=2;for(const key of keys){heroes[key].hp=Math.min(heroes[key].maxHp,heroes[key].hp+27);heroes[key].mp=Math.min(heroes[key].maxMp,heroes[key].mp+9);heroes[key].alive=true;heroes[key].defend=false;}state.pending={};state.busy=false;state.turn=1;state.nextHero="yuno";addLog(`${defeated}を退けた。少し休み、次の場所へ進む。`);updateUI();setMessage(`${currentBattle().place}へ進む。HP・MPが回復し、薬草も補充された。`);showDialog("JOURNEY CONTINUES",`${defeated}を退けた`,`${currentBattle().place}へ進む。<br>休息でHP・MPが回復し、薬草も補充された。`,`次の戦いへ`,()=>{setMessage("二人の行動を選んでください。");});
+        state.battle++;state.enemyHp=currentBattle().hp;state.woundTurns=0;state.bond=clamp(state.bond+24,0,100);state.potions=2;for(const key of keys){heroes[key].hp=Math.min(heroes[key].maxHp,heroes[key].hp+27);heroes[key].mp=Math.min(heroes[key].maxMp,heroes[key].mp+9);heroes[key].alive=true;heroes[key].defend=false;}state.pending={};state.busy=false;state.turn=1;state.nextHero="yuno";addLog(`${defeated}を退けた。少し休み、次の場所へ進む。`);updateUI();showDialog("JOURNEY CONTINUES",`${defeated}を退けた`,`${currentBattle().place}へ進む。<br>休息でHP・MPが回復し、薬草も補充された。`,`探索を始める`,()=>enterExploration());
       }
       function defeat(){state.ended=true;state.busy=true;setMessage("二人は力尽きてしまった。");updateUI();showDialog("JOURNEY PAUSED","星はまだ消えていない","二人の旅はここで終わったわけではない。<br>再び挑もう。","再挑戦",()=>restart());}
-      function restart(){for(const key of keys){const hero=heroes[key];hero.level=1;hero.exp=0;hero.maxHp=hero.baseMaxHp;hero.maxMp=hero.baseMaxMp;hero.hp=hero.maxHp;hero.mp=hero.maxMp;hero.alive=true;hero.defend=false;}state.battle=0;state.enemyHp=battles[0].hp;state.woundTurns=0;state.turn=1;state.bond=0;state.bondLevel=1;state.bondExp=0;state.pending={};state.nextHero="yuno";state.busy=false;state.ended=false;state.potions=2;setMessage("二人の行動を選んでください。もう一人の行動を決めてください。");addLog("新しい旅が始まった。" );updateUI();}
+      function restart(){for(const key of keys){const hero=heroes[key];hero.level=1;hero.exp=0;hero.maxHp=hero.baseMaxHp;hero.maxMp=hero.baseMaxMp;hero.hp=hero.maxHp;hero.mp=hero.maxMp;hero.alive=true;hero.defend=false;}state.battle=0;state.enemyHp=battles[0].hp;state.woundTurns=0;state.turn=1;state.bond=0;state.bondLevel=1;state.bondExp=0;state.pending={};state.nextHero="yuno";state.busy=false;state.ended=false;state.potions=2;addLog("新しい旅が始まった。" );enterExploration();updateUI();}
       document.querySelectorAll(".action-btn").forEach(button=>button.addEventListener("click",()=>button.dataset.action==="skill"?openSkillMenu(button.dataset.actor):planAction(button.dataset.actor,button.dataset.action)));
       $("skillCancel").addEventListener("click",()=>$("skillOverlay").classList.add("hidden"));
       $("linkButton").addEventListener("click",useLink);
-      document.addEventListener("keydown",event=>{if($("dialogOverlay").classList.contains("hidden")===false||event.altKey||event.ctrlKey||event.metaKey)return;const map={"1":"attack","2":"skill","3":"guard","4":"potion"};const action=map[event.key];if(action&&heroes[state.nextHero]&&heroes[state.nextHero].alive){if(action==="skill")openSkillMenu(state.nextHero);else planAction(state.nextHero,action);}});
-      window.addEventListener("resize",fitCanvas);fitCanvas();requestAnimationFrame(function renderFrame(time){drawScene(time);requestAnimationFrame(renderFrame);});updateUI();showDialog("A TALE OF TWO","旅路の始まり","ユノとガイが、星の欠片を求めて歩き出す。<br>二人の絆を信じて、敵を倒そう。","開始",()=>setMessage("二人の行動を選んでください。もう一人の行動を決めてください."));
+      document.querySelectorAll(".explore-control").forEach(button=>button.addEventListener("click",()=>moveExplore(button.dataset.move)));
+      $("restButton").addEventListener("click",()=>{if(state.mode!=="explore")return;for(const key of keys){heroes[key].hp=Math.min(heroes[key].maxHp,heroes[key].hp+20);heroes[key].mp=Math.min(heroes[key].maxMp,heroes[key].mp+8);}$("exploreText").textContent="小休止を取った。ユノとガイのHP・MPが回復した。";addLog("探索中に小休止を取った。HP・MPが回復した。");updateUI();});
+      $("destinationButton").addEventListener("click",()=>{if(state.mode!=="explore")return;const destination=exploreData[state.battle].destination;if(state.explore.x!==destination[0]||state.explore.y!==destination[1]){$("exploreText").textContent="目的地は地図の反対側にある。探索を続けよう。";return;}showDialog("DESTINATION FOUND","敵の気配が近い",`${exploreData[state.battle].title}の奥で、強敵が待ち受けている。<br>二人の戦いへ進もう。`,`戦闘へ`,()=>{prepareBattle();setBattleMode();});});
+      document.addEventListener("keydown",event=>{if($("dialogOverlay").classList.contains("hidden")===false||event.altKey||event.ctrlKey||event.metaKey)return;if(state.mode=== "explore"){const moves={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"};if(moves[event.key]){event.preventDefault();moveExplore(moves[event.key]);}return;}const map={"1":"attack","2":"skill","3":"guard","4":"potion"};const action=map[event.key];if(action&&heroes[state.nextHero]&&heroes[state.nextHero].alive){if(action=== "skill")openSkillMenu(state.nextHero);else planAction(state.nextHero,action);}});
+      window.addEventListener("resize",fitCanvas);fitCanvas();requestAnimationFrame(function renderFrame(time){drawScene(time);requestAnimationFrame(renderFrame);});updateUI();showDialog("A TALE OF TWO","旅路の始まり","ユノとガイが、星の欠片を求めて歩き出す。<br>二人の絆を信じて、敵を倒そう。","探索を始める",()=>enterExploration());
     })();
   </script>
 </body>
